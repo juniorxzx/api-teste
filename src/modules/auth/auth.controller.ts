@@ -82,7 +82,8 @@ export class AuthController {
 
   @ApiOperation({
     summary: 'Fazer logout',
-    description: 'Simula logout do usuário. JWT é stateless, então apenas informativo.',
+    description:
+      'Simula logout do usuário. JWT é stateless, então apenas informativo.',
   })
   @ApiBearerAuth()
   @ApiResponse({

@@ -6,6 +6,7 @@ import {
   UseGuards,
   Patch,
   Param,
+  Query,
 } from '@nestjs/common';
 import { PetShopService } from './pet-shop.service';
 import { CreatePetShopDto } from './dto/create-pet-shop.dto';
@@ -20,6 +21,7 @@ import {
   ApiResponse,
   ApiBearerAuth,
   ApiParam,
+  ApiQuery,
 } from '@nestjs/swagger';
 
 @ApiTags('PetShops')
@@ -114,5 +116,86 @@ export class PetShopController {
   @Get()
   async findAll() {
     return this.petShopService.findAll();
+  }
+
+  @ApiOperation({
+    summary: 'Verificar disponibilidade do pet shop',
+    description:
+      'Retorna a disponibilidade de agendamento para um pet shop em uma data específica, incluindo horários livres, horários ocupados e informações de funcionamento.',
+  })
+  @ApiParam({
+    name: 'id',
+    description: 'ID do pet shop',
+    type: 'string',
+  })
+  @ApiQuery({
+    name: 'date',
+    description:
+      'Data no formato ISO8601 (ex: 2026-02-07 ou 2026-02-07T00:00:00Z)',
+    type: 'string',
+    required: true,
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Disponibilidade retornada com sucesso',
+    schema: {
+      example: {
+        petShopId: '123e4567-e89b-12d3-a456-426614174000',
+        petShopName: 'Pet Shop Feliz',
+        selectedDate: '2026-02-07',
+        dayOfWeek: 'Sábado',
+        isOpen: true,
+        businessHours: {
+          openTime: '09:00',
+          closeTime: '14:00',
+        },
+        services: [
+          {
+            id: '123e4567-e89b-12d3-a456-426614174001',
+            name: 'Banho e Tosa',
+            description: 'Banho completo com tosa de raça',
+            price: 150.5,
+            duration: 60,
+          },
+        ],
+        occupiedHours: [
+          {
+            startTime: '2026-02-07T10:00:00Z',
+            endTime: '2026-02-07T11:00:00Z',
+            service: 'Banho e Tosa',
+            duration: 60,
+          },
+        ],
+        availableHours: [
+          {
+            startTime: '2026-02-07T09:00:00Z',
+            endTime: '2026-02-07T09:30:00Z',
+            hour: '09:00',
+            available: true,
+          },
+          {
+            startTime: '2026-02-07T09:30:00Z',
+            endTime: '2026-02-07T10:00:00Z',
+            hour: '09:30',
+            available: true,
+          },
+        ],
+      },
+    },
+  })
+  @ApiResponse({
+    status: 400,
+    description: 'Data inválida ou no passado',
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Pet shop não encontrado',
+  })
+  @Get(':id/availability')
+  async getAvailability(
+    @Param('id') petShopId: string,
+    @Query('date') date: string,
+  ) {
+    return this.petShopService.getAvailability(petShopId, date);
   }
 }

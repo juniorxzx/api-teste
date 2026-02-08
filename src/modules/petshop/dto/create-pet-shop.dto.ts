@@ -10,10 +10,7 @@ import {
 import { Type } from 'class-transformer';
 import { CreateServiceDto } from './create-service.dto';
 import { CreateBusinessHourDto } from './create-business-hour.dto';
-import {
-  ApiProperty,
-  ApiPropertyOptional,
-} from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreatePetShopDto {
   @ApiProperty({

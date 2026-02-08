@@ -74,7 +74,8 @@ export class BreedController {
 
   @ApiOperation({
     summary: 'Listar todas as raças',
-    description: 'Retorna uma lista completa de todas as raças cadastradas no sistema.',
+    description:
+      'Retorna uma lista completa de todas as raças cadastradas no sistema.',
   })
   @ApiResponse({
     status: 200,

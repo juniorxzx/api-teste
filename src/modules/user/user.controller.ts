@@ -35,7 +35,8 @@ export class UserController {
 
   @ApiOperation({
     summary: 'Listar todos os usuários',
-    description: 'Retorna uma lista de todos os usuários cadastrados no sistema.',
+    description:
+      'Retorna uma lista de todos os usuários cadastrados no sistema.',
   })
   @ApiResponse({
     status: 200,

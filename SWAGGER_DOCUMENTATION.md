@@ -33,6 +33,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 ### 1. **Auth** - Autenticação e Autorização
 
 #### POST /auth/login
+
 - **Descrição**: Autentica um usuário com email e senha
 - **Requer Autenticação**: ❌ Não
 - **Body**:
@@ -60,6 +61,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
   ```
 
 #### POST /auth/refresh
+
 - **Descrição**: Renova os tokens usando o refresh token
 - **Requer Autenticação**: ❌ Não
 - **Body**:
@@ -77,6 +79,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
   ```
 
 #### POST /auth/logout
+
 - **Descrição**: Faz logout do usuário (simulado, JWT é stateless)
 - **Requer Autenticação**: ✅ Sim
 - **Resposta (200)**:
@@ -91,6 +94,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 ### 2. **Users** - Gerenciamento de Usuários
 
 #### POST /users/create
+
 - **Descrição**: Registra um novo usuário no sistema
 - **Requer Autenticação**: ❌ Não
 - **Body**:
@@ -107,11 +111,13 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 - **Resposta (201)**: Usuário criado com sucesso
 
 #### GET /users/all
+
 - **Descrição**: Lista todos os usuários cadastrados
 - **Requer Autenticação**: ❌ Não
 - **Resposta (200)**: Array de usuários
 
 #### PATCH /users/upgrade-partner
+
 - **Descrição**: Promove um usuário comum para SHOP_OWNER
 - **Requer Autenticação**: ✅ Sim
 - **Resposta (200)**:
@@ -128,6 +134,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 **Todas as rotas requerem autenticação JWT **
 
 #### POST /pets
+
 - **Descrição**: Cria um novo pet para o usuário autenticado
 - **Body**:
   ```json
@@ -150,6 +157,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
   ```
 
 #### GET /pets
+
 - **Descrição**: Lista todos os pets do usuário autenticado
 - **Resposta (200)**:
   ```json
@@ -160,6 +168,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
   ```
 
 #### PATCH /pets/{id}
+
 - **Descrição**: Atualiza informações de um pet específico
 - **Parâmetros**:
   - `id` - ID do pet (UUID)
@@ -167,6 +176,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 - **Resposta (200)**: Pet atualizado
 
 #### DELETE /pets/{id}
+
 - **Descrição**: Remove um pet do sistema
 - **Parâmetros**:
   - `id` - ID do pet (UUID)
@@ -177,6 +187,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 ### 4. **Breeds** - Raças de Animais
 
 #### POST /breeds
+
 - **Descrição**: Cria uma nova raça de animal
 - **Requer Autenticação**: ❌ Não
 - **Body**:
@@ -189,6 +200,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 - **Resposta (201)**: Raça criada
 
 #### GET /breeds/search?q={query}&species={species}
+
 - **Descrição**: Busca raças por nome com filtro opcional de espécie
 - **Parâmetros Query**:
   - `q` - Nome da raça (mín. 3 caracteres) - **Obrigatório**
@@ -196,6 +208,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 - **Resposta (200)**: Array de raças encontradas
 
 #### GET /breeds
+
 - **Descrição**: Lista todas as raças cadastradas
 - **Requer Autenticação**: ❌ Não
 - **Resposta (200)**: Array de todas as raças
@@ -207,6 +220,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 **Todas as rotas requerem autenticação JWT **
 
 #### POST /petshops
+
 - **Descrição**: Cria um novo pet shop (apenas para SHOP_OWNER)
 - **Requer Role**: SHOP_OWNER
 - **Body**:
@@ -221,7 +235,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
       {
         "name": "Banho e Tosa",
         "description": "Banho completo com tosa",
-        "price": 150.50,
+        "price": 150.5,
         "duration": 60
       }
     ],
@@ -237,6 +251,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 - **Resposta (201)**: Pet shop criado com localização automática
 
 #### PATCH /petshops/{id}
+
 - **Descrição**: Atualiza um pet shop (apenas o proprietário)
 - **Parâmetros**:
   - `id` - ID do pet shop (UUID)
@@ -244,6 +259,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 - **Resposta (200)**: Pet shop atualizado
 
 #### GET /petshops
+
 - **Descrição**: Lista todos os pet shops
 - **Requer Autenticação**: ✅ Sim
 - **Resposta (200)**: Array de pet shops com serviços e horários
@@ -255,6 +271,7 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 **Todas as rotas requerem autenticação JWT **
 
 #### POST /appointments
+
 - **Descrição**: Cria um novo agendamento
 - **Validações**:
   - Data não pode ser no passado
@@ -275,12 +292,14 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 - **Resposta (201)**: Agendamento criado
 
 #### GET /appointments
+
 - **Descrição**: Lista agendamentos
   - **SHOP_OWNER**: vê todos os agendamentos de seus pet shops
   - **USER**: vê apenas seus agendamentos
 - **Resposta (200)**: Array de agendamentos
 
 #### PATCH /appointments/{id}/status
+
 - **Descrição**: Atualiza o status de um agendamento
 - **Parâmetros**:
   - `id` - ID do agendamento (UUID)
@@ -304,24 +323,24 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 
 ## 📌 Códigos de Status HTTP
 
-| Código | Descrição |
-|--------|-----------|
-| 200 | Sucesso |
-| 201 | Criado com sucesso |
-| 400 | Requisição inválida |
-| 401 | Não autenticado |
-| 403 | Sem permissão |
-| 404 | Não encontrado |
-| 409 | Conflito (ex: email duplicado) |
-| 500 | Erro do servidor |
+| Código | Descrição                      |
+| ------ | ------------------------------ |
+| 200    | Sucesso                        |
+| 201    | Criado com sucesso             |
+| 400    | Requisição inválida            |
+| 401    | Não autenticado                |
+| 403    | Sem permissão                  |
+| 404    | Não encontrado                 |
+| 409    | Conflito (ex: email duplicado) |
+| 500    | Erro do servidor               |
 
 ---
 
 ## 🔑 Roles e Permissões
 
-| Role | Descrição | Permissões |
-|------|-----------|-----------|
-| USER | Usuário comum | Criar e gerenciar pets, fazer agendamentos |
+| Role       | Descrição        | Permissões                                                     |
+| ---------- | ---------------- | -------------------------------------------------------------- |
+| USER       | Usuário comum    | Criar e gerenciar pets, fazer agendamentos                     |
 | SHOP_OWNER | Dono de pet shop | Tudo do USER + criar e gerenciar pet shops e seus agendamentos |
 
 ---
@@ -329,15 +348,18 @@ A maioria das rotas requer autenticação via **Bearer Token (JWT)**.
 ## 🌐 Enums
 
 ### PetSpecies
+
 - `DOG` - Cachorro
 - `CAT` - Gato
 - `OTHER` - Outro
 
 ### PetGender
+
 - `MALE` - Macho
 - `FEMALE` - Fêmea
 
 ### AppointmentStatus
+
 - `PENDING` - Pendente
 - `CONFIRMED` - Confirmado
 - `COMPLETED` - Completo
@@ -452,4 +474,3 @@ O Swagger foi configurado em [src/main.ts](src/main.ts) com:
 ## 📞 Suporte
 
 Para dúvidas ou problemas, consulte a documentação interativa em `/api/docs`
-

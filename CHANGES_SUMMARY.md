@@ -3,54 +3,59 @@
 ## ✅ Tarefas Concluídas
 
 ### 1. **Configuração do Swagger/OpenAPI**
-   - ✅ Instalado `@nestjs/swagger` e `swagger-ui-express`
-   - ✅ Configurado em `src/main.ts` com metadados completos
-   - ✅ Interface interativa disponível em `http://localhost:3000/api/docs`
-   - ✅ Documentação com Bearer Token (JWT) integrada
+
+- ✅ Instalado `@nestjs/swagger` e `swagger-ui-express`
+- ✅ Configurado em `src/main.ts` com metadados completos
+- ✅ Interface interativa disponível em `http://localhost:3000/api/docs`
+- ✅ Documentação com Bearer Token (JWT) integrada
 
 ### 2. **Limpeza de Código**
-   - ✅ Removidos **14 comentários desnecessários** de:
-     - `auth.service.ts` - Removido 1 comentário
-     - `petshop.service.ts` - Removidos 3 comentários desnecessários
-     - `appointment.service.ts` - Removidos 10 comentários (secções inteiras)
-     - `user.controller.ts` - Removidos 2 comentários
-     - `appointment.controller.ts` - Removido 1 comentário
-   
-   - Comentários removidos foram aqueles que:
-     - Explicavam código óbvio
-     - Eram marcadores de seções (ex: "--- VALIDAÇÃO ---")
-     - Continham notas de correção já implementadas
+
+- ✅ Removidos **14 comentários desnecessários** de:
+  - `auth.service.ts` - Removido 1 comentário
+  - `petshop.service.ts` - Removidos 3 comentários desnecessários
+  - `appointment.service.ts` - Removidos 10 comentários (secções inteiras)
+  - `user.controller.ts` - Removidos 2 comentários
+  - `appointment.controller.ts` - Removido 1 comentário
+
+- Comentários removidos foram aqueles que:
+  - Explicavam código óbvio
+  - Eram marcadores de seções (ex: "--- VALIDAÇÃO ---")
+  - Continham notas de correção já implementadas
 
 ### 3. **Documentação Swagger de Controllers**
-   - ✅ **App Controller** - Health check
-   - ✅ **Auth Controller** - Login, Refresh, Logout
-   - ✅ **Users Controller** - Create, List, Upgrade to Partner
-   - ✅ **Pets Controller** - Create, Read, Update, Delete
-   - ✅ **Breeds Controller** - Create, Search, List
-   - ✅ **PetShops Controller** - Create, Update, List
-   - ✅ **Appointments Controller** - Create, List, Update Status
+
+- ✅ **App Controller** - Health check
+- ✅ **Auth Controller** - Login, Refresh, Logout
+- ✅ **Users Controller** - Create, List, Upgrade to Partner
+- ✅ **Pets Controller** - Create, Read, Update, Delete
+- ✅ **Breeds Controller** - Create, Search, List
+- ✅ **PetShops Controller** - Create, Update, List
+- ✅ **Appointments Controller** - Create, List, Update Status
 
 ### 4. **Documentação Swagger de DTOs**
-   - ✅ `LoginDto` - 2 propriedades documentadas
-   - ✅ `CreateUserDto` - 4 propriedades documentadas
-   - ✅ `CreatePetDto` - 7 propriedades documentadas
-   - ✅ `CreateBreedDto` - 2 propriedades documentadas
-   - ✅ `CreateAppointmentDto` - 5 propriedades documentadas
-   - ✅ `UpdateAppointmentStatusDto` - 1 propriedade documentada
-   - ✅ `CreatePetShopDto` - 7 propriedades documentadas
-   - ✅ `CreateServiceDto` - 4 propriedades documentadas
-   - ✅ `CreateBusinessHourDto` - 3 propriedades documentadas
-   - ✅ `UpdatePetDto` - Herdado de CreatePetDto
+
+- ✅ `LoginDto` - 2 propriedades documentadas
+- ✅ `CreateUserDto` - 4 propriedades documentadas
+- ✅ `CreatePetDto` - 7 propriedades documentadas
+- ✅ `CreateBreedDto` - 2 propriedades documentadas
+- ✅ `CreateAppointmentDto` - 5 propriedades documentadas
+- ✅ `UpdateAppointmentStatusDto` - 1 propriedade documentada
+- ✅ `CreatePetShopDto` - 7 propriedades documentadas
+- ✅ `CreateServiceDto` - 4 propriedades documentadas
+- ✅ `CreateBusinessHourDto` - 3 propriedades documentadas
+- ✅ `UpdatePetDto` - Herdado de CreatePetDto
 
 ### 5. **Decoradores Swagger Adicionados**
-   - ✅ `@ApiTags()` - Categorização de rotas
-   - ✅ `@ApiOperation()` - Descrição de operações
-   - ✅ `@ApiResponse()` - Documentação de respostas
-   - ✅ `@ApiProperty()` e `@ApiPropertyOptional()` - Documentação de campos
-   - ✅ `@ApiBearerAuth()` - Indicação de autenticação JWT
-   - ✅ `@ApiParam()` - Documentação de parâmetros de rota
-   - ✅ `@ApiQuery()` - Documentação de query strings
-   - ✅ `@ApiBody()` - Documentação de corpo de requisição
+
+- ✅ `@ApiTags()` - Categorização de rotas
+- ✅ `@ApiOperation()` - Descrição de operações
+- ✅ `@ApiResponse()` - Documentação de respostas
+- ✅ `@ApiProperty()` e `@ApiPropertyOptional()` - Documentação de campos
+- ✅ `@ApiBearerAuth()` - Indicação de autenticação JWT
+- ✅ `@ApiParam()` - Documentação de parâmetros de rota
+- ✅ `@ApiQuery()` - Documentação de query strings
+- ✅ `@ApiBody()` - Documentação de corpo de requisição
 
 ---
 
@@ -99,52 +104,59 @@ src/
 
 ## 🎯 Estatísticas
 
-| Métrica | Quantidade |
-|---------|-----------|
-| Controllers documentados | 7 |
-| DTOs documentados | 10 |
-| Rotas com @ApiOperation | 28 |
-| Rotas com @ApiResponse | 40+ |
-| Comentários removidos | 14 |
-| Campos em DTOs documentados | 35+ |
-| Tags de categoria criadas | 7 |
+| Métrica                     | Quantidade |
+| --------------------------- | ---------- |
+| Controllers documentados    | 7          |
+| DTOs documentados           | 10         |
+| Rotas com @ApiOperation     | 28         |
+| Rotas com @ApiResponse      | 40+        |
+| Comentários removidos       | 14         |
+| Campos em DTOs documentados | 35+        |
+| Tags de categoria criadas   | 7          |
 
 ---
 
 ## 🌐 Rotas Documentadas
 
 ### Auth (3 rotas)
+
 - `POST /auth/login` - Login com email/senha
 - `POST /auth/refresh` - Renovar tokens JWT
 - `POST /auth/logout` - Logout do usuário
 
 ### Users (3 rotas)
+
 - `POST /users/create` - Criar novo usuário
 - `GET /users/all` - Listar todos os usuários
 - `PATCH /users/upgrade-partner` - Promover para SHOP_OWNER
 
 ### Pets (4 rotas)
+
 - `POST /pets` - Criar pet
 - `GET /pets` - Listar pets do usuário
 - `PATCH /pets/{id}` - Atualizar pet
 - `DELETE /pets/{id}` - Deletar pet
 
 ### Breeds (3 rotas)
+
 - `POST /breeds` - Criar raça
 - `GET /breeds/search` - Buscar raças por nome
 - `GET /breeds` - Listar todas as raças
 
 ### PetShops (3 rotas)
+
 - `POST /petshops` - Criar pet shop
 - `PATCH /petshops/{id}` - Atualizar pet shop
 - `GET /petshops` - Listar pet shops
 
 ### Appointments (3 rotas)
+
 - `POST /appointments` - Criar agendamento
 - `GET /appointments` - Listar agendamentos
 - `PATCH /appointments/{id}/status` - Atualizar status
 
 ### Health Check (1 rota)
+
 - `GET /` - Verificar se API está rodando
 
 **Total: 20 rotas documentadas** ✅
@@ -174,6 +186,7 @@ Acesse `http://localhost:3000/api/docs` e você terá:
 ## 🔐 Padrões de Documentação Utilizados
 
 ### Rotas Autenticadas
+
 ```typescript
 @ApiBearerAuth()
 @ApiOperation({ summary: '...', description: '...' })
@@ -182,6 +195,7 @@ Acesse `http://localhost:3000/api/docs` e você terá:
 ```
 
 ### DTOs com Exemplos
+
 ```typescript
 @ApiProperty({
   description: 'Descrição do campo',
@@ -191,6 +205,7 @@ Acesse `http://localhost:3000/api/docs` e você terá:
 ```
 
 ### Enums Documentados
+
 ```typescript
 @ApiProperty({
   enum: ['VALOR1', 'VALOR2', 'VALOR3'],
@@ -203,17 +218,20 @@ Acesse `http://localhost:3000/api/docs` e você terá:
 ## 🚀 Como Usar
 
 ### Iniciar a API
+
 ```bash
 npm install      # Instalar dependências (se necessário)
 npm run dev      # Iniciar em desenvolvimento
 ```
 
 ### Acessar Documentação
+
 ```
 http://localhost:3000/api/docs
 ```
 
 ### Exemplo de Requisição com cURL
+
 ```bash
 # Login
 curl -X POST http://localhost:3000/auth/login \
@@ -249,4 +267,3 @@ curl -X GET http://localhost:3000/pets \
 **Status**: ✅ Completo e Pronto para Produção
 
 **Data de Conclusão**: 08 de Fevereiro de 2026
-

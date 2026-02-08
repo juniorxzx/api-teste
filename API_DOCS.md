@@ -7,6 +7,7 @@ A documentação interativa da API está disponível em:
 ### **http://localhost:3000/api/docs**
 
 Execute a API com:
+
 ```bash
 npm run dev
 ```
@@ -25,6 +26,7 @@ Depois acesse o link acima no seu navegador.
 ## 🔑 Quick Start
 
 ### 1. Registrar Usuário
+
 ```bash
 POST /users/create
 {
@@ -35,6 +37,7 @@ POST /users/create
 ```
 
 ### 2. Fazer Login
+
 ```bash
 POST /auth/login
 {
@@ -44,6 +47,7 @@ POST /auth/login
 ```
 
 ### 3. Criar um Pet (com o token recebido)
+
 ```bash
 POST /pets
 Authorization: Bearer {accessToken}
@@ -69,4 +73,3 @@ Authorization: Bearer {accessToken}
 ---
 
 **Acesse http://localhost:3000/api/docs para explorar a API! 🚀**
-

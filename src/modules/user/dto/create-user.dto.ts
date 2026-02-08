@@ -31,8 +31,7 @@ export class CreateUserDto {
   readonly email: string;
 
   @ApiProperty({
-    description:
-      'Senha (mín. 8 caracteres, 1 letra maiúscula, 1 símbolo)',
+    description: 'Senha (mín. 8 caracteres, 1 letra maiúscula, 1 símbolo)',
     example: 'Senha@123',
     type: 'string',
     minLength: 8,

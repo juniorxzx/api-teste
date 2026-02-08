@@ -22,7 +22,7 @@ export class CreateServiceDto {
 
   @ApiProperty({
     description: 'Preço do serviço em reais',
-    example: 150.50,
+    example: 150.5,
     type: 'number',
     minimum: 0,
   })
