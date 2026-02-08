@@ -1,0 +1,182 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model PetShop {
+  id          String  @id @default(uuid())
+  name        String
+  description String?
+
+  imageUrl String?
+
+  phone   String?
+  address String
+
+  latitude  Float
+  longitude Float
+
+  averageRating Float @default(0)
+  reviewCount   Int   @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  services      Service[]
+  businessHours BusinessHour[]
+  reviews       Review[]
+
+  user         User?         @relation(fields: [userId], references: [id])
+  userId       String?
+  appointments Appointment[]
+}
+
+model Service {
+  id          String  @id @default(uuid())
+  name        String // Ex: "Banho e Tosa", "Vacina V8"
+  description String?
+  price       Decimal @db.Decimal(10, 2) // Sempre use Decimal para dinheiro
+  duration    Int // Duração estimada em minutos (ajuda na agenda)
+
+  petShopId String
+  petShop   PetShop @relation(fields: [petShopId], references: [id], onDelete: Cascade)
+
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  appointments Appointment[]
+}
+
+model BusinessHour {
+  id        String @id @default(uuid())
+  dayOfWeek Int // 0=Domingo, 1=Segunda... 6=Sábado
+  openTime  String // "08:00"
+  closeTime String // "18:00"
+
+  petShopId String
+  petShop   PetShop @relation(fields: [petShopId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id      String  @id @default(uuid())
+  rating  Int // 1 a 5
+  comment String?
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  petShopId String
+  petShop   PetShop @relation(fields: [petShopId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id                 String  @id @default(uuid())
+  name               String
+  email              String  @unique
+  password           String
+  hashedRefreshToken String?
+
+  role Role @default(USER)
+
+  myPetShops PetShop[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pets         Pet[]
+  reviews      Review[]
+  appointments Appointment[]
+}
+
+model Pet {
+  id        String     @id @default(uuid())
+  name      String
+  birthDate DateTime
+  species   PetSpecies
+  gender    PetGender?
+  weight    Float?
+  notes     String?
+
+  breedId String?
+  breed   Breed?  @relation(fields: [breedId], references: [id])
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  appointments Appointment[]
+}
+
+model Breed {
+  id      String     @id @default(uuid())
+  name    String
+  species PetSpecies
+
+  pets Pet[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([name, species])
+}
+
+model Appointment {
+  id     String            @id @default(uuid())
+  date   DateTime // Data e Hora do agendamento
+  status AppointmentStatus @default(PENDING)
+  notes  String?
+
+  // QUEM Agendou?
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  // QUAL Pet?
+  petId String
+  pet   Pet    @relation(fields: [petId], references: [id])
+
+  // ONDE?
+  petShopId String
+  petShop   PetShop @relation(fields: [petShopId], references: [id])
+
+  // O QUE?
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum AppointmentStatus {
+  PENDING // Pendente
+  CONFIRMED // Confirmado pela loja
+  COMPLETED // Finalizado/Pago
+  CANCELED // Cancelado
+}
+
+enum PetSpecies {
+  DOG
+  CAT
+  OTHER
+}
+
+enum PetGender {
+  MALE
+  FEMALE
+}
+
+enum Role {
+  USER
+  SHOP_OWNER
+  ADMIN
+}

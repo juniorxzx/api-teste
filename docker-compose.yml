@@ -1,0 +1,31 @@
+version: '3.9'
+
+services:
+  api:
+    container_name: schedule-pet-api
+    build: .
+    ports:
+      - '3002:3002'
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: yarn dev
+
+  postgres:
+    container_name: schedule-pet-db
+    image: postgres:16
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: schedule_pet
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
